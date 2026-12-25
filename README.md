@@ -22,3 +22,5 @@ Then open http://localhost:8000.
 
 Deployed as a static site on Vercel (production). No build step and no
 environment variables are required; publish the repository root as-is.
+
+Live site: https://sgtim.com
