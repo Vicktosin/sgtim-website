@@ -932,7 +932,7 @@ nav.main a:not(.nav-cta):hover::after,nav.main a:not(.nav-cta):focus-visible::af
     <div class="wrap">
       <span class="eyebrow">Upcoming Programme</span>
       <h2>End-of-the-Year Revival 2026</h2>
-      <p class="theme">“Operating in the Powerhouse of God” — Acts 1:8</p>
+      <p class="theme" id="popupTheme">“Operating in the Powerhouse of God” — Acts 1:8</p>
       <p class="lede">Close the year in the place of power. Join us for two evenings of revival and a crossover night of prayer as we step into the new year by sufficient grace.</p>
 
       <div class="countdown" aria-label="Countdown to the revival">
@@ -1298,15 +1298,15 @@ nav.main a:not(.nav-cta):hover::after,nav.main a:not(.nav-cta):focus-visible::af
     <span class="eyebrow">Next Programme</span>
     <h2 id="popupTitle">End-of-the-Year Revival</h2>
     <p class="theme">&ldquo;Operating in the Powerhouse of God&rdquo; &mdash; Acts 1:8</p>
-    <div class="dates">
+    <div class="dates" id="popupDates">
       <div><b>Tue 29 Dec 2026</b> &middot; 4:00 PM</div>
       <div><b>Wed 30 Dec 2026</b> &middot; 4:00 PM</div>
       <div><b>Thu 31 Dec 2026</b> &middot; Crossover Night, 9:00 PM</div>
     </div>
-    <p class="venue"><b>Prosperity Field, Rehoboth Arena</b>Arena Bus-Stop, Igbokiti-Oba Road, Okinni, Osun State</p>
+    <p class="venue" id="popupVenue"><b>Prosperity Field, Rehoboth Arena</b>Arena Bus-Stop, Igbokiti-Oba Road, Okinni, Osun State</p>
     <div class="popup-actions">
       <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Rehoboth+Arena%2C+Arena+Bus-Stop%2C+Igbokiti-Oba+Road%2C+Okinni%2C+Osun+State%2C+Nigeria" target="_blank" rel="noopener">Get Directions <span class="arr" aria-hidden="true">&rarr;</span></a>
-      <a class="btn btn-ghost" href="#revival" data-popup-close>View Programme</a>
+      <a class="btn btn-ghost" id="popupView" href="#revival" data-popup-close>View Programme</a>
     </div>
   </div>
 </div>
@@ -1314,8 +1314,33 @@ nav.main a:not(.nav-cta):hover::after,nav.main a:not(.nav-cta):focus-visible::af
 (function(){
   var popup=document.getElementById('programmePopup');
   if(!popup) return;
-  // Stop showing once the revival has ended (1 Jan 2027, WAT).
-  if(Date.now() > Date.UTC(2026,11,31,23,0,0)) return;
+  // Until crossover night ends the pop-up features the revival; after
+  // that it rotates to the next weekly programme by day.
+  if(Date.now() > Date.UTC(2026,11,31,23,0,0)){
+    var weekly=[
+      {day:0,name:'Sunday Worship Service',when:'8:00 AM \u2013 12:00 noon',note:'Sunday worship with the whole church family at Rehoboth Arena.'},
+      {day:1,name:'Operation Phillips',when:'Weekly evangelism',note:'Our weekly evangelism, every Monday and Tuesday.'},
+      {day:2,name:'Operation Phillips',when:'Weekly evangelism',note:'Our weekly evangelism, every Monday and Tuesday.'},
+      {day:3,name:'Bible Study',when:'Every Wednesday',note:'Midweek Bible study at Rehoboth Arena.'},
+      {day:5,name:'Prayer Meeting',when:'Every Friday',note:'Friday prayer meeting at Rehoboth Arena.'}
+    ];
+    var dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var today=new Date().getDay(), next=null, offset=0;
+    for(var i=0;i<7 && !next;i++){
+      for(var j=0;j<weekly.length;j++){
+        if(weekly[j].day===(today+i)%7){ next=weekly[j]; offset=i; break; }
+      }
+    }
+    if(next){
+      document.getElementById('popupTitle').textContent=next.name;
+      document.getElementById('popupTheme').textContent=next.note;
+      document.getElementById('popupDates').innerHTML='<div><b>'+
+        (offset===0?'Today':offset===1?'Tomorrow':dayNames[next.day])+
+        '</b> \u00b7 '+next.when+'</div>';
+      document.getElementById('popupVenue').innerHTML='<b>Rehoboth Arena</b>Arena Bus-Stop, Igbokiti-Oba Road, Okinni, Osun State';
+      document.getElementById('popupView').setAttribute('href','#weekly');
+    }
+  }
   try{ if(sessionStorage.getItem('sgtim-popup-seen')) return; }catch(e){}
   function close(){
     popup.classList.remove('show');
