@@ -1319,10 +1319,10 @@ nav.main a:not(.nav-cta):hover::after,nav.main a:not(.nav-cta):focus-visible::af
   if(Date.now() > Date.UTC(2026,11,31,23,0,0)){
     var weekly=[
       {day:0,name:'Sunday Worship Service',when:'8:00 AM \u2013 12:00 noon',note:'Sunday worship with the whole church family at Rehoboth Arena.'},
-      {day:1,name:'Operation Phillips',when:'8:00 AM',note:'Our weekly evangelism, every Monday and Tuesday.'},
-      {day:2,name:'Operation Phillips',when:'8:00 AM',note:'Our weekly evangelism, every Monday and Tuesday.'},
-      {day:3,name:'Bible Study',when:'8:00 AM',note:'Midweek Bible study at Rehoboth Arena.'},
-      {day:5,name:'Prayer Meeting',when:'8:00 AM',note:'Friday prayer meeting at Rehoboth Arena.'}
+      {day:1,name:'Operation Phillips',when:'Weekly evangelism',note:'Our weekly evangelism, every Monday and Tuesday.'},
+      {day:2,name:'Operation Phillips',when:'Weekly evangelism',note:'Our weekly evangelism, every Monday and Tuesday.'},
+      {day:3,name:'Bible Study',when:'Midweek Bible study',note:'Midweek Bible study at Rehoboth Arena.'},
+      {day:5,name:'Prayer Meeting',when:'Weekly prayer meeting',note:'Friday prayer meeting at Rehoboth Arena.'}
     ];
     var dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
     var today=new Date().getDay(), next=null, offset=0;
@@ -1341,11 +1341,9 @@ nav.main a:not(.nav-cta):hover::after,nav.main a:not(.nav-cta):focus-visible::af
       document.getElementById('popupView').setAttribute('href','#weekly');
     }
   }
-  try{ if(sessionStorage.getItem('sgtim-popup-seen')) return; }catch(e){}
   function close(){
     popup.classList.remove('show');
     setTimeout(function(){ popup.hidden=true; },360);
-    try{ sessionStorage.setItem('sgtim-popup-seen','1'); }catch(e){}
     document.removeEventListener('keydown',onKey);
   }
   function onKey(e){ if(e.key==='Escape') close(); }
